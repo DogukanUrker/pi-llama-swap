@@ -1,0 +1,12 @@
+{
+  "name": "pi-llama-swap",
+  "version": "0.1.0",
+  "type": "module",
+  "keywords": ["pi-package", "llama-swap"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "pi": {
+    "extensions": ["./extensions"]
+  }
+}
