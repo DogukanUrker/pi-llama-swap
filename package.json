@@ -1,7 +1,17 @@
 {
   "name": "pi-llama-swap",
   "version": "0.1.0",
+  "description": "Live llama-swap model discovery for Pi",
   "type": "module",
+  "license": "MIT",
+  "author": "Dogukan Urker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DogukanUrker/pi-llama-swap.git"
+  },
+  "homepage": "https://github.com/DogukanUrker/pi-llama-swap#readme",
+  "bugs": "https://github.com/DogukanUrker/pi-llama-swap/issues",
+  "files": ["extensions", "README.md", "LICENSE"],
   "keywords": ["pi-package", "llama-swap"],
   "scripts": {
     "test": "node --test"
