@@ -9,12 +9,18 @@ const rootUrl = (value) => value.replace(/\/+$/, "").replace(/\/v1$/, "");
 
 const reasoningFrom = (id) => !/(?:^|[-_])no[-_]?thinking(?:[-_]|$)/i.test(id);
 
+const inputFrom = (item, previous) => {
+  const mods = item.architecture?.input_modalities;
+  if (Array.isArray(mods) && mods.includes("image")) return ["text", "image"];
+  return previous.input || ["text"];
+};
+
 const modelFrom = (item, defaults, previous = {}) => ({
   id: item.id,
   name: item.name || previous.name || item.id,
   reasoning: previous.reasoning ?? reasoningFrom(item.id),
-  input: previous.input || ["text"],
-  contextWindow: previous.contextWindow || defaults.contextWindow,
+  input: inputFrom(item, previous),
+  contextWindow: previous.contextWindow || item.context_length || defaults.contextWindow,
   maxTokens: previous.maxTokens || defaults.maxTokens,
   cost,
 });
